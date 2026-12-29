@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inkshift · Interactive demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM16 14v6M13 17h6"/></svg></span>Inkshift</div>
+    <div class="dim">On-device inference</div>
+  </header>
+  <div class="between wrap mb">
+    <div><div class="kicker smb">Selective classification</div><h1>When should a model defer?</h1></div>
+    <div class="wrap"><label for="fit">Training &nbsp;
+      <select id="fit"><option value="base">Original</option><option value="aug">Augmented</option></select>
+    </label>
+    <label for="target">Target &nbsp;
+      <select id="target"><option>90%</option><option>95%</option><option selected>98%</option><option>99%</option></select>
+    </label></div>
+  </div>
+  <div class="grid">
+    <section class="card">
+      <div class="between smb"><h2>Input digit</h2><span class="tag">8 × 8 pixels</span></div>
+      <div class="row workbench">
+        <canvas id="image" width="320" height="320" aria-label="Editable digit image"></canvas>
+        <div>
+          <p class="small smb">Pick an example</p>
+          <div id="examples"></div>
+          <button id="clear" class="small mt">Clear pixels</button>
+        </div>
+      </div>
+      <p class="small smt">Draw on the grid or select a digit. Try shifting it one pixel.</p>
+      <div class="wrap strip" id="conditions">
+        <button data-key="clean">Original</button><button data-key="noise">Add noise</button><button data-key="shift">Shift right →</button>
+      </div>
+    </section>
+    <section class="card" aria-live="polite">
+      <div class="between"><h2>Model output</h2><span class="tag" id="decision"></span></div>
+      <div id="pred" class="row mt mb"><b id="top"></b><div><h3 id="set"></h3><p id="why" class="small smt"></p></div></div>
+      <div id="bars"></div>
+      <p class="small strip" id="threshold"></p>
+    </section>
+  </div>
+  <section class="card mt report">
+    <div><div class="kicker smb" id="condition"></div><h2>450 test images</h2></div>
+    <div class="metrics" id="metrics"></div>
+  </section>
+  <footer>UCI Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, via scikit-learn (CC BY 4.0). Drawings and modified examples are outside the original calibration data. The report always uses the full test split.</footer>
+
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
